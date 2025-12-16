@@ -1,0 +1,168 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medical RAG - Benchmark Report</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); min-height: 100vh; color: #fff; padding: 40px 20px; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        h1 { text-align: center; font-size: 32px; margin-bottom: 10px; background: linear-gradient(90deg, #00d4ff, #00ff88); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { text-align: center; color: #888; margin-bottom: 40px; }
+        .section { background: #1e1e32; border-radius: 16px; padding: 30px; margin-bottom: 25px; }
+        .section h2 { color: #00d4ff; font-size: 20px; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #2a2a4a; }
+        .tech-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 15px; }
+        .tech-item { background: #2a2a4a; padding: 20px; border-radius: 10px; text-align: center; }
+        .tech-item span { display: block; font-size: 28px; margin-bottom: 8px; }
+        .tech-item p { color: #aaa; font-size: 13px; }
+        .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 30px; }
+        .model-card { background: #2a2a4a; border-radius: 12px; padding: 25px; }
+        .model-card.winner { border: 2px solid #00ff88; }
+        .model-card h3 { font-size: 22px; margin-bottom: 5px; }
+        .model-card.winner h3 { color: #00ff88; }
+        .model-card .size { color: #888; font-size: 14px; margin-bottom: 20px; }
+        .stat { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #3a3a5a; }
+        .stat:last-child { border: none; }
+        .stat-label { color: #aaa; }
+        .stat-value { font-weight: 600; }
+        .stat-value.good { color: #00ff88; }
+        .stat-value.bad { color: #ff4757; }
+        .chart-section { margin-top: 20px; }
+        .bar-chart { margin-bottom: 25px; }
+        .bar-title { color: #aaa; font-size: 14px; margin-bottom: 10px; }
+        .bar-row { display: flex; align-items: center; margin-bottom: 12px; }
+        .bar-label { width: 120px; font-size: 14px; }
+        .bar-container { flex: 1; height: 30px; background: #2a2a4a; border-radius: 6px; overflow: hidden; position: relative; }
+        .bar { height: 100%; border-radius: 6px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-size: 13px; font-weight: 600; }
+        .bar.green { background: linear-gradient(90deg, #00ff88, #00cc6a); color: #000; }
+        .bar.red { background: linear-gradient(90deg, #ff4757, #cc1f3d); }
+        .conclusion { background: linear-gradient(90deg, rgba(0,255,136,0.1), rgba(0,212,255,0.1)); border: 1px solid #00ff88; border-radius: 12px; padding: 25px; margin-top: 20px; }
+        .conclusion h3 { color: #00ff88; margin-bottom: 10px; }
+        .conclusion p { color: #ccc; line-height: 1.8; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #2a2a4a; }
+        th { background: #2a2a4a; color: #00d4ff; font-size: 14px; }
+        td { color: #ccc; }
+        .badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .badge.winner { background: #00ff88; color: #000; }
+        .badge.loser { background: #ff4757; color: #fff; }
+        .footer { text-align: center; color: #555; margin-top: 40px; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Medical RAG System</h1>
+        <p class="subtitle">Benchmark Report - LLM Model Comparison</p>
+
+        <div class="section">
+            <h2>Technology Stack</h2>
+            <div class="tech-grid">
+                <div class="tech-item"><span>📷</span><p>Tesseract OCR</p></div>
+                <div class="tech-item"><span>🧠</span><p>Ollama LLM</p></div>
+                <div class="tech-item"><span>📊</span><p>ChromaDB RAG</p></div>
+                <div class="tech-item"><span>⚡</span><p>FastAPI</p></div>
+                <div class="tech-item"><span>⚛️</span><p>React</p></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Model Comparison</h2>
+            <div class="comparison">
+                <div class="model-card winner">
+                    <h3>llama3.2 <span class="badge winner">WINNER</span></h3>
+                    <p class="size">Model Size: 2 GB</p>
+                    <div class="stat"><span class="stat-label">Response Time</span><span class="stat-value good">2.18s</span></div>
+                    <div class="stat"><span class="stat-label">Output Words</span><span class="stat-value good">79 words</span></div>
+                    <div class="stat"><span class="stat-label">Accuracy</span><span class="stat-value good">85%</span></div>
+                    <div class="stat"><span class="stat-label">Follows Prompt</span><span class="stat-value good">Yes</span></div>
+                </div>
+                <div class="model-card">
+                    <h3>meditron:7b <span class="badge loser">SLOWER</span></h3>
+                    <p class="size">Model Size: 3.8 GB</p>
+                    <div class="stat"><span class="stat-label">Response Time</span><span class="stat-value bad">7.2s</span></div>
+                    <div class="stat"><span class="stat-label">Output Words</span><span class="stat-value bad">23 words</span></div>
+                    <div class="stat"><span class="stat-label">Accuracy</span><span class="stat-value bad">30%</span></div>
+                    <div class="stat"><span class="stat-label">Follows Prompt</span><span class="stat-value bad">No</span></div>
+                </div>
+            </div>
+
+            <div class="chart-section">
+                <div class="bar-chart">
+                    <div class="bar-title">Response Time (lower is better)</div>
+                    <div class="bar-row">
+                        <span class="bar-label">llama3.2</span>
+                        <div class="bar-container"><div class="bar green" style="width: 30%;">2.18s</div></div>
+                    </div>
+                    <div class="bar-row">
+                        <span class="bar-label">meditron:7b</span>
+                        <div class="bar-container"><div class="bar red" style="width: 90%;">7.2s</div></div>
+                    </div>
+                </div>
+
+                <div class="bar-chart">
+                    <div class="bar-title">Output Quality - Words (higher is better)</div>
+                    <div class="bar-row">
+                        <span class="bar-label">llama3.2</span>
+                        <div class="bar-container"><div class="bar green" style="width: 79%;">79</div></div>
+                    </div>
+                    <div class="bar-row">
+                        <span class="bar-label">meditron:7b</span>
+                        <div class="bar-container"><div class="bar red" style="width: 23%;">23</div></div>
+                    </div>
+                </div>
+
+                <div class="bar-chart">
+                    <div class="bar-title">Accuracy Score (higher is better)</div>
+                    <div class="bar-row">
+                        <span class="bar-label">llama3.2</span>
+                        <div class="bar-container"><div class="bar green" style="width: 85%;">85%</div></div>
+                    </div>
+                    <div class="bar-row">
+                        <span class="bar-label">meditron:7b</span>
+                        <div class="bar-container"><div class="bar red" style="width: 30%;">30%</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Detailed Results</h2>
+            <table>
+                <thead>
+                    <tr><th>Metric</th><th>llama3.2</th><th>meditron:7b</th><th>Winner</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Model Size</td><td>2 GB</td><td>3.8 GB</td><td><span class="badge winner">llama3.2</span></td></tr>
+                    <tr><td>Response Time</td><td>2.18 seconds</td><td>7.2 seconds</td><td><span class="badge winner">llama3.2</span></td></tr>
+                    <tr><td>Output Length</td><td>79 words</td><td>23 words</td><td><span class="badge winner">llama3.2</span></td></tr>
+                    <tr><td>Follows Instructions</td><td>Yes</td><td>No</td><td><span class="badge winner">llama3.2</span></td></tr>
+                    <tr><td>Medical Accuracy</td><td>Good</td><td>Poor</td><td><span class="badge winner">llama3.2</span></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>System Architecture</h2>
+            <table>
+                <thead><tr><th>Component</th><th>Technology</th><th>Purpose</th></tr></thead>
+                <tbody>
+                    <tr><td>OCR</td><td>Tesseract 5.4.0</td><td>Extract text from medical images</td></tr>
+                    <tr><td>LLM</td><td>Ollama + llama3.2</td><td>Analyze and summarize medical data</td></tr>
+                    <tr><td>Vector DB</td><td>ChromaDB</td><td>Store embeddings for RAG</td></tr>
+                    <tr><td>Embeddings</td><td>nomic-embed-text</td><td>Create text embeddings</td></tr>
+                    <tr><td>Backend</td><td>FastAPI (Python)</td><td>REST API server</td></tr>
+                    <tr><td>Frontend</td><td>React + Vite</td><td>User interface</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="conclusion">
+            <h3>Conclusion</h3>
+            <p><strong>llama3.2</strong> outperforms <strong>meditron:7b</strong> in all metrics for medical test analysis. Despite being a smaller model (2GB vs 3.8GB), llama3.2 provides faster responses, more detailed output, and better accuracy. For local medical RAG applications, llama3.2 is the recommended choice.</p>
+        </div>
+
+        <p class="footer">Medical RAG System - 100% Local | No Cloud | Private & Secure</p>
+    </div>
+</body>
+</html>

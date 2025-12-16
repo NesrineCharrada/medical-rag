@@ -1,0 +1,14 @@
+[
+  {
+    "model": "llama3.2",
+    "time_seconds": 2.18,
+    "word_count": 79,
+    "response": "Here's a brief analysis of the blood test:\n\n* Leucocytes are slightly elevated at 578 Gh, which is within the normal range.\n* Hematies and Hemoglobin levels are low, indicating anemia (439 and 136 g/dL).\n* The Hematocrite level is also low at 41%, further supporting anemia.\n* Platelet count is low at 227 G/L.\n* Polynucleaires neutrophiles and Lymphocytes are within normal ranges.\n\nCONCLUSION: This blood test suggests the patient has anemia, likely with a low platelet count."
+  },
+  {
+    "model": "meditron:7b",
+    "time_seconds": 7.2,
+    "word_count": 23,
+    "response": "A chat between a curious user and an artificial intelligence assistant. The assistant gives helpful, detailed, and polite answers to the user's questions.\n"
+  }
+]
